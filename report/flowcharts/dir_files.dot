@@ -1,0 +1,51 @@
+digraph G {
+label="listFiles：列目录流程图";
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.25",
+        nodesep="0.45",
+        ranksep="0.5",
+        splines=ortho,
+        fontname="Noto Sans CJK SC",
+        labelloc=t,
+        fontsize=22
+    ];
+    node [
+        fontname="Noto Sans CJK SC",
+        fontsize=13,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        margin="0.12,0.08"
+    ];
+    edge [
+        fontname="Noto Sans CJK SC",
+        fontsize=11,
+        color="#475569",
+        arrowsize=0.75
+    ];
+
+
+    l0 [label="开始：dir", shape=oval, fillcolor="#E0F2FE"];
+    l1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+    l2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+    l3 [label="取得当前用户文件链表头指针"];
+    l4 [label="输出表头：文件名、物理地址、权限、长度、状态"];
+    l5 [label="当前结点是否为空", shape=diamond, fillcolor="#FEF3C7"];
+    l6 [label="输出当前文件 FCB 信息"];
+    l7 [label="指针移动到下一个文件结点"];
+    l8 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+    l0 -> l1;
+    l1 -> l2 [label="否"];
+    l1 -> l3 [label="是"];
+    l3 -> l4 -> l5;
+    l5 -> l6 [label="否"];
+    l6 -> l7 -> l5;
+    l5 -> l8 [label="是"];
+    l2 -> l8;
+
+}

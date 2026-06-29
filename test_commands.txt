@@ -1,0 +1,19 @@
+help
+useradd alice 123
+useradd bob 456
+login alice 123
+create note 100 rw
+dir
+open note
+write note hello_os_lab8
+read note
+chmod note r
+write note should_fail
+read note
+close note
+delete note
+disk
+logout
+login bob 456
+dir
+exit

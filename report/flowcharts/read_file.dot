@@ -1,0 +1,60 @@
+digraph G {
+label="readFile：读文件流程图";
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.25",
+        nodesep="0.45",
+        ranksep="0.5",
+        splines=ortho,
+        fontname="Noto Sans CJK SC",
+        labelloc=t,
+        fontsize=22
+    ];
+    node [
+        fontname="Noto Sans CJK SC",
+        fontsize=13,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        margin="0.12,0.08"
+    ];
+    edge [
+        fontname="Noto Sans CJK SC",
+        fontsize=11,
+        color="#475569",
+        arrowsize=0.75
+    ];
+
+
+    r0 [label="开始：read <文件名>", shape=oval, fillcolor="#E0F2FE"];
+    r1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+    r2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+    r3 [label="查找文件", shape=diamond, fillcolor="#FEF3C7"];
+    r4 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+    r5 [label="判断文件是否打开", shape=diamond, fillcolor="#FEF3C7"];
+    r6 [label="提示：文件未打开，不能读取", fillcolor="#FEE2E2"];
+    r7 [label="检查是否包含读权限 r", shape=diamond, fillcolor="#FEF3C7"];
+    r8 [label="提示：文件没有读权限", fillcolor="#FEE2E2"];
+    r9 [label="从 disk[start] 开始读取 length 字节"];
+    r10 [label="输出文件内容", fillcolor="#DCFCE7"];
+    r11 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+    r0 -> r1;
+    r1 -> r2 [label="否"];
+    r1 -> r3 [label="是"];
+    r3 -> r4 [label="未找到"];
+    r3 -> r5 [label="找到"];
+    r5 -> r6 [label="否"];
+    r5 -> r7 [label="是"];
+    r7 -> r8 [label="否"];
+    r7 -> r9 [label="是"];
+    r9 -> r10 -> r11;
+    r2 -> r11;
+    r4 -> r11;
+    r6 -> r11;
+    r8 -> r11;
+
+}

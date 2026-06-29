@@ -1,0 +1,55 @@
+digraph G {
+label="closeFile：关闭文件流程图";
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.25",
+        nodesep="0.45",
+        ranksep="0.5",
+        splines=ortho,
+        fontname="Noto Sans CJK SC",
+        labelloc=t,
+        fontsize=22
+    ];
+    node [
+        fontname="Noto Sans CJK SC",
+        fontsize=13,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        margin="0.12,0.08"
+    ];
+    edge [
+        fontname="Noto Sans CJK SC",
+        fontsize=11,
+        color="#475569",
+        arrowsize=0.75
+    ];
+
+
+    cl0 [label="开始：close <文件名>", shape=oval, fillcolor="#E0F2FE"];
+    cl1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+    cl2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+    cl3 [label="查找文件", shape=diamond, fillcolor="#FEF3C7"];
+    cl4 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+    cl5 [label="判断文件是否已打开", shape=diamond, fillcolor="#FEF3C7"];
+    cl6 [label="提示：文件尚未打开", fillcolor="#FEE2E2"];
+    cl7 [label="设置 opened = false"];
+    cl8 [label="提示：关闭成功", fillcolor="#DCFCE7"];
+    cl9 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+    cl0 -> cl1;
+    cl1 -> cl2 [label="否"];
+    cl1 -> cl3 [label="是"];
+    cl3 -> cl4 [label="未找到"];
+    cl3 -> cl5 [label="找到"];
+    cl5 -> cl6 [label="否"];
+    cl5 -> cl7 [label="是"];
+    cl7 -> cl8 -> cl9;
+    cl2 -> cl9;
+    cl4 -> cl9;
+    cl6 -> cl9;
+
+}

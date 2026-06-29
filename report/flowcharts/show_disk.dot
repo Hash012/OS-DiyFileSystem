@@ -1,0 +1,49 @@
+digraph G {
+label="showDisk：查看磁盘空闲区流程图";
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.25",
+        nodesep="0.45",
+        ranksep="0.5",
+        splines=ortho,
+        fontname="Noto Sans CJK SC",
+        labelloc=t,
+        fontsize=22
+    ];
+    node [
+        fontname="Noto Sans CJK SC",
+        fontsize=13,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        margin="0.12,0.08"
+    ];
+    edge [
+        fontname="Noto Sans CJK SC",
+        fontsize=11,
+        color="#475569",
+        arrowsize=0.75
+    ];
+
+
+    s0 [label="开始：disk", shape=oval, fillcolor="#E0F2FE"];
+    s1 [label="取得空闲区链表 freeList"];
+    s2 [label="初始化空闲空间计数 freeSpace = 0"];
+    s3 [label="当前空闲区结点是否为空", shape=diamond, fillcolor="#FEF3C7"];
+    s4 [label="输出当前空闲区 start 和 length"];
+    s5 [label="累加 freeSpace += length"];
+    s6 [label="移动到下一个空闲区结点"];
+    s7 [label="计算已用空间：MAX_DISK - freeSpace"];
+    s8 [label="输出总容量、已用空间、空闲空间", fillcolor="#DCFCE7"];
+    s9 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+    s0 -> s1 -> s2 -> s3;
+    s3 -> s4 [label="否"];
+    s4 -> s5 -> s6 -> s3;
+    s3 -> s7 [label="是"];
+    s7 -> s8 -> s9;
+
+}

@@ -1,0 +1,66 @@
+digraph G {
+label="writeFile：写文件流程图";
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.25",
+        nodesep="0.45",
+        ranksep="0.5",
+        splines=ortho,
+        fontname="Noto Sans CJK SC",
+        labelloc=t,
+        fontsize=22
+    ];
+    node [
+        fontname="Noto Sans CJK SC",
+        fontsize=13,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        margin="0.12,0.08"
+    ];
+    edge [
+        fontname="Noto Sans CJK SC",
+        fontsize=11,
+        color="#475569",
+        arrowsize=0.75
+    ];
+
+
+    w0 [label="开始：write <文件名> <内容>", shape=oval, fillcolor="#E0F2FE"];
+    w1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+    w2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+    w3 [label="查找文件", shape=diamond, fillcolor="#FEF3C7"];
+    w4 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+    w5 [label="判断文件是否打开", shape=diamond, fillcolor="#FEF3C7"];
+    w6 [label="提示：文件未打开，不能写入", fillcolor="#FEE2E2"];
+    w7 [label="检查是否包含写权限 w", shape=diamond, fillcolor="#FEF3C7"];
+    w8 [label="提示：文件没有写权限", fillcolor="#FEE2E2"];
+    w9 [label="计算内容字节数并检查最大长度", shape=diamond, fillcolor="#FEF3C7"];
+    w10 [label="提示：写入内容超过最大长度", fillcolor="#FEE2E2"];
+    w11 [label="将内容复制到 disk[start] 起始位置"];
+    w12 [label="更新 length 和 modifiedAt"];
+    w13 [label="提示：写入成功", fillcolor="#DCFCE7"];
+    w14 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+    w0 -> w1;
+    w1 -> w2 [label="否"];
+    w1 -> w3 [label="是"];
+    w3 -> w4 [label="未找到"];
+    w3 -> w5 [label="找到"];
+    w5 -> w6 [label="否"];
+    w5 -> w7 [label="是"];
+    w7 -> w8 [label="否"];
+    w7 -> w9 [label="是"];
+    w9 -> w10 [label="超过"];
+    w9 -> w11 [label="未超过"];
+    w11 -> w12 -> w13 -> w14;
+    w2 -> w14;
+    w4 -> w14;
+    w6 -> w14;
+    w8 -> w14;
+    w10 -> w14;
+
+}

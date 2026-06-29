@@ -1,0 +1,57 @@
+digraph G {
+label="deleteFile：删除文件流程图";
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.25",
+        nodesep="0.45",
+        ranksep="0.5",
+        splines=ortho,
+        fontname="Noto Sans CJK SC",
+        labelloc=t,
+        fontsize=22
+    ];
+    node [
+        fontname="Noto Sans CJK SC",
+        fontsize=13,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        margin="0.12,0.08"
+    ];
+    edge [
+        fontname="Noto Sans CJK SC",
+        fontsize=11,
+        color="#475569",
+        arrowsize=0.75
+    ];
+
+
+    d0 [label="开始：delete <文件名>", shape=oval, fillcolor="#E0F2FE"];
+    d1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+    d2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+    d3 [label="遍历当前用户文件链表", shape=diamond, fillcolor="#FEF3C7"];
+    d4 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+    d5 [label="判断文件是否打开", shape=diamond, fillcolor="#FEF3C7"];
+    d6 [label="提示：请先关闭再删除", fillcolor="#FEE2E2"];
+    d7 [label="从文件链表中摘除结点"];
+    d8 [label="释放文件占用的磁盘空间"];
+    d9 [label="合并相邻空闲区"];
+    d10 [label="释放 iNode 内存并提示删除成功", fillcolor="#DCFCE7"];
+    d11 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+    d0 -> d1;
+    d1 -> d2 [label="否"];
+    d1 -> d3 [label="是"];
+    d3 -> d4 [label="未找到"];
+    d3 -> d5 [label="找到"];
+    d5 -> d6 [label="是"];
+    d5 -> d7 [label="否"];
+    d7 -> d8 -> d9 -> d10 -> d11;
+    d2 -> d11;
+    d4 -> d11;
+    d6 -> d11;
+
+}

@@ -1,0 +1,56 @@
+digraph G {
+label="changePermission：修改权限流程图";
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.25",
+        nodesep="0.45",
+        ranksep="0.5",
+        splines=ortho,
+        fontname="Noto Sans CJK SC",
+        labelloc=t,
+        fontsize=22
+    ];
+    node [
+        fontname="Noto Sans CJK SC",
+        fontsize=13,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        margin="0.12,0.08"
+    ];
+    edge [
+        fontname="Noto Sans CJK SC",
+        fontsize=11,
+        color="#475569",
+        arrowsize=0.75
+    ];
+
+
+    p0 [label="开始：chmod <文件名> <权限>", shape=oval, fillcolor="#E0F2FE"];
+    p1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+    p2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+    p3 [label="检查权限是否为 r / w / rw", shape=diamond, fillcolor="#FEF3C7"];
+    p4 [label="提示：权限非法", fillcolor="#FEE2E2"];
+    p5 [label="查找文件", shape=diamond, fillcolor="#FEF3C7"];
+    p6 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+    p7 [label="更新 FCB.permission"];
+    p8 [label="更新 modifiedAt"];
+    p9 [label="提示：权限修改成功", fillcolor="#DCFCE7"];
+    p10 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+    p0 -> p1;
+    p1 -> p2 [label="否"];
+    p1 -> p3 [label="是"];
+    p3 -> p4 [label="否"];
+    p3 -> p5 [label="是"];
+    p5 -> p6 [label="未找到"];
+    p5 -> p7 [label="找到"];
+    p7 -> p8 -> p9 -> p10;
+    p2 -> p10;
+    p4 -> p10;
+    p6 -> p10;
+
+}

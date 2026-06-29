@@ -1,0 +1,283 @@
+digraph FileOperationsFlowcharts {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.35",
+        nodesep="0.45",
+        ranksep="0.55",
+        splines=ortho,
+        fontname="Noto Sans CJK SC",
+        label="简单文件系统：文件操作设计思路流程图",
+        labelloc=t,
+        fontsize=24
+    ];
+
+    node [
+        fontname="Noto Sans CJK SC",
+        fontsize=13,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        margin="0.12,0.08"
+    ];
+
+    edge [
+        fontname="Noto Sans CJK SC",
+        fontsize=11,
+        color="#475569",
+        arrowsize=0.75
+    ];
+
+    subgraph cluster_legend {
+        label="图例";
+        color="#CBD5E1";
+        style="rounded,dashed";
+        legend_start [label="开始/结束", shape=oval, fillcolor="#E0F2FE"];
+        legend_proc [label="处理步骤", shape=box, fillcolor="#F8FAFC"];
+        legend_decide [label="条件判断", shape=diamond, fillcolor="#FEF3C7"];
+        legend_error [label="错误提示并返回", shape=box, fillcolor="#FEE2E2"];
+        legend_success [label="成功提示", shape=box, fillcolor="#DCFCE7"];
+        legend_start -> legend_proc -> legend_decide -> legend_error;
+        legend_decide -> legend_success;
+    }
+
+    subgraph cluster_create {
+        label="createFile：创建文件";
+        color="#93C5FD";
+        style="rounded";
+        c0 [label="开始：create <文件名> <最大长度> <权限>", shape=oval, fillcolor="#E0F2FE"];
+        c1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+        c2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+        c3 [label="在当前用户目录查找同名文件", shape=diamond, fillcolor="#FEF3C7"];
+        c4 [label="提示：文件已存在", fillcolor="#FEE2E2"];
+        c5 [label="检查最大长度是否大于 0", shape=diamond, fillcolor="#FEF3C7"];
+        c6 [label="提示：文件最大长度必须大于 0", fillcolor="#FEE2E2"];
+        c7 [label="检查权限是否为 r / w / rw", shape=diamond, fillcolor="#FEF3C7"];
+        c8 [label="提示：权限非法", fillcolor="#FEE2E2"];
+        c9 [label="从空闲区链表分配磁盘空间", shape=diamond, fillcolor="#FEF3C7"];
+        c10 [label="提示：磁盘空间不足", fillcolor="#FEE2E2"];
+        c11 [label="申请 iNode 结点并填写 FCB 信息"];
+        c12 [label="头插法加入当前用户文件链表"];
+        c13 [label="提示：文件创建成功", fillcolor="#DCFCE7"];
+        c14 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+        c0 -> c1;
+        c1 -> c2 [label="否"];
+        c1 -> c3 [label="是"];
+        c3 -> c4 [label="存在"];
+        c3 -> c5 [label="不存在"];
+        c5 -> c6 [label="否"];
+        c5 -> c7 [label="是"];
+        c7 -> c8 [label="否"];
+        c7 -> c9 [label="是"];
+        c9 -> c10 [label="失败"];
+        c9 -> c11 [label="成功"];
+        c11 -> c12 -> c13 -> c14;
+        c2 -> c14;
+        c4 -> c14;
+        c6 -> c14;
+        c8 -> c14;
+        c10 -> c14;
+    }
+
+    subgraph cluster_open {
+        label="openFile：打开文件";
+        color="#93C5FD";
+        style="rounded";
+        o0 [label="开始：open <文件名>", shape=oval, fillcolor="#E0F2FE"];
+        o1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+        o2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+        o3 [label="查找文件", shape=diamond, fillcolor="#FEF3C7"];
+        o4 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+        o5 [label="判断文件是否已打开", shape=diamond, fillcolor="#FEF3C7"];
+        o6 [label="提示：文件已经打开", fillcolor="#FEE2E2"];
+        o7 [label="设置 opened = true"];
+        o8 [label="提示：打开成功", fillcolor="#DCFCE7"];
+        o9 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+        o0 -> o1;
+        o1 -> o2 [label="否"];
+        o1 -> o3 [label="是"];
+        o3 -> o4 [label="未找到"];
+        o3 -> o5 [label="找到"];
+        o5 -> o6 [label="是"];
+        o5 -> o7 [label="否"];
+        o7 -> o8 -> o9;
+        o2 -> o9;
+        o4 -> o9;
+        o6 -> o9;
+    }
+
+    subgraph cluster_write {
+        label="writeFile：写文件";
+        color="#93C5FD";
+        style="rounded";
+        w0 [label="开始：write <文件名> <内容>", shape=oval, fillcolor="#E0F2FE"];
+        w1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+        w2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+        w3 [label="查找文件", shape=diamond, fillcolor="#FEF3C7"];
+        w4 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+        w5 [label="判断文件是否打开", shape=diamond, fillcolor="#FEF3C7"];
+        w6 [label="提示：文件未打开，不能写入", fillcolor="#FEE2E2"];
+        w7 [label="检查是否包含写权限 w", shape=diamond, fillcolor="#FEF3C7"];
+        w8 [label="提示：文件没有写权限", fillcolor="#FEE2E2"];
+        w9 [label="计算内容字节数并检查最大长度", shape=diamond, fillcolor="#FEF3C7"];
+        w10 [label="提示：写入内容超过最大长度", fillcolor="#FEE2E2"];
+        w11 [label="将内容复制到 disk[start] 起始位置"];
+        w12 [label="更新 length 和 modifiedAt"];
+        w13 [label="提示：写入成功", fillcolor="#DCFCE7"];
+        w14 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+        w0 -> w1;
+        w1 -> w2 [label="否"];
+        w1 -> w3 [label="是"];
+        w3 -> w4 [label="未找到"];
+        w3 -> w5 [label="找到"];
+        w5 -> w6 [label="否"];
+        w5 -> w7 [label="是"];
+        w7 -> w8 [label="否"];
+        w7 -> w9 [label="是"];
+        w9 -> w10 [label="超过"];
+        w9 -> w11 [label="未超过"];
+        w11 -> w12 -> w13 -> w14;
+        w2 -> w14;
+        w4 -> w14;
+        w6 -> w14;
+        w8 -> w14;
+        w10 -> w14;
+    }
+
+    subgraph cluster_read {
+        label="readFile：读文件";
+        color="#93C5FD";
+        style="rounded";
+        r0 [label="开始：read <文件名>", shape=oval, fillcolor="#E0F2FE"];
+        r1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+        r2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+        r3 [label="查找文件", shape=diamond, fillcolor="#FEF3C7"];
+        r4 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+        r5 [label="判断文件是否打开", shape=diamond, fillcolor="#FEF3C7"];
+        r6 [label="提示：文件未打开，不能读取", fillcolor="#FEE2E2"];
+        r7 [label="检查是否包含读权限 r", shape=diamond, fillcolor="#FEF3C7"];
+        r8 [label="提示：文件没有读权限", fillcolor="#FEE2E2"];
+        r9 [label="从 disk[start] 开始读取 length 字节"];
+        r10 [label="输出文件内容", fillcolor="#DCFCE7"];
+        r11 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+        r0 -> r1;
+        r1 -> r2 [label="否"];
+        r1 -> r3 [label="是"];
+        r3 -> r4 [label="未找到"];
+        r3 -> r5 [label="找到"];
+        r5 -> r6 [label="否"];
+        r5 -> r7 [label="是"];
+        r7 -> r8 [label="否"];
+        r7 -> r9 [label="是"];
+        r9 -> r10 -> r11;
+        r2 -> r11;
+        r4 -> r11;
+        r6 -> r11;
+        r8 -> r11;
+    }
+
+    subgraph cluster_close {
+        label="closeFile：关闭文件";
+        color="#93C5FD";
+        style="rounded";
+        cl0 [label="开始：close <文件名>", shape=oval, fillcolor="#E0F2FE"];
+        cl1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+        cl2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+        cl3 [label="查找文件", shape=diamond, fillcolor="#FEF3C7"];
+        cl4 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+        cl5 [label="判断文件是否已打开", shape=diamond, fillcolor="#FEF3C7"];
+        cl6 [label="提示：文件尚未打开", fillcolor="#FEE2E2"];
+        cl7 [label="设置 opened = false"];
+        cl8 [label="提示：关闭成功", fillcolor="#DCFCE7"];
+        cl9 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+        cl0 -> cl1;
+        cl1 -> cl2 [label="否"];
+        cl1 -> cl3 [label="是"];
+        cl3 -> cl4 [label="未找到"];
+        cl3 -> cl5 [label="找到"];
+        cl5 -> cl6 [label="否"];
+        cl5 -> cl7 [label="是"];
+        cl7 -> cl8 -> cl9;
+        cl2 -> cl9;
+        cl4 -> cl9;
+        cl6 -> cl9;
+    }
+
+    subgraph cluster_delete {
+        label="deleteFile：删除文件";
+        color="#93C5FD";
+        style="rounded";
+        d0 [label="开始：delete <文件名>", shape=oval, fillcolor="#E0F2FE"];
+        d1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+        d2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+        d3 [label="遍历当前用户文件链表", shape=diamond, fillcolor="#FEF3C7"];
+        d4 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+        d5 [label="判断文件是否打开", shape=diamond, fillcolor="#FEF3C7"];
+        d6 [label="提示：请先关闭再删除", fillcolor="#FEE2E2"];
+        d7 [label="从文件链表中摘除结点"];
+        d8 [label="释放文件占用的磁盘空间"];
+        d9 [label="合并相邻空闲区"];
+        d10 [label="释放 iNode 内存并提示删除成功", fillcolor="#DCFCE7"];
+        d11 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+        d0 -> d1;
+        d1 -> d2 [label="否"];
+        d1 -> d3 [label="是"];
+        d3 -> d4 [label="未找到"];
+        d3 -> d5 [label="找到"];
+        d5 -> d6 [label="是"];
+        d5 -> d7 [label="否"];
+        d7 -> d8 -> d9 -> d10 -> d11;
+        d2 -> d11;
+        d4 -> d11;
+        d6 -> d11;
+    }
+
+    subgraph cluster_chmod {
+        label="changePermission：修改权限";
+        color="#93C5FD";
+        style="rounded";
+        p0 [label="开始：chmod <文件名> <权限>", shape=oval, fillcolor="#E0F2FE"];
+        p1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+        p2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+        p3 [label="检查权限是否为 r / w / rw", shape=diamond, fillcolor="#FEF3C7"];
+        p4 [label="提示：权限非法", fillcolor="#FEE2E2"];
+        p5 [label="查找文件", shape=diamond, fillcolor="#FEF3C7"];
+        p6 [label="提示：文件不存在", fillcolor="#FEE2E2"];
+        p7 [label="更新 FCB.permission"];
+        p8 [label="更新 modifiedAt"];
+        p9 [label="提示：权限修改成功", fillcolor="#DCFCE7"];
+        p10 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+        p0 -> p1;
+        p1 -> p2 [label="否"];
+        p1 -> p3 [label="是"];
+        p3 -> p4 [label="否"];
+        p3 -> p5 [label="是"];
+        p5 -> p6 [label="未找到"];
+        p5 -> p7 [label="找到"];
+        p7 -> p8 -> p9 -> p10;
+        p2 -> p10;
+        p4 -> p10;
+        p6 -> p10;
+    }
+
+    subgraph cluster_dir_disk {
+        label="辅助操作：dir 和 disk";
+        color="#93C5FD";
+        style="rounded";
+        l0 [label="dir：列目录", shape=oval, fillcolor="#E0F2FE"];
+        l1 [label="检查登录状态", shape=diamond, fillcolor="#FEF3C7"];
+        l2 [label="遍历当前用户文件链表"];
+        l3 [label="输出文件名、物理地址、权限、长度、状态", fillcolor="#DCFCE7"];
+        sd0 [label="disk：显示磁盘", shape=oval, fillcolor="#E0F2FE"];
+        sd1 [label="遍历空闲区链表"];
+        sd2 [label="累计空闲空间"];
+        sd3 [label="输出空闲区、总容量、已用空间、空闲空间", fillcolor="#DCFCE7"];
+        l0 -> l1;
+        l1 -> l2 [label="已登录"];
+        l1 -> l3 [label="未登录：提示请先登录"];
+        l2 -> l3;
+        sd0 -> sd1 -> sd2 -> sd3;
+    }
+}

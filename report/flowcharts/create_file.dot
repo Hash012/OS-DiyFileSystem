@@ -1,0 +1,66 @@
+digraph G {
+label="createFile：创建文件流程图";
+
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.25",
+        nodesep="0.45",
+        ranksep="0.5",
+        splines=ortho,
+        fontname="Noto Sans CJK SC",
+        labelloc=t,
+        fontsize=22
+    ];
+    node [
+        fontname="Noto Sans CJK SC",
+        fontsize=13,
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        margin="0.12,0.08"
+    ];
+    edge [
+        fontname="Noto Sans CJK SC",
+        fontsize=11,
+        color="#475569",
+        arrowsize=0.75
+    ];
+
+
+    c0 [label="开始：create <文件名> <最大长度> <权限>", shape=oval, fillcolor="#E0F2FE"];
+    c1 [label="检查用户是否已登录", shape=diamond, fillcolor="#FEF3C7"];
+    c2 [label="提示：请先登录", fillcolor="#FEE2E2"];
+    c3 [label="在当前用户目录查找同名文件", shape=diamond, fillcolor="#FEF3C7"];
+    c4 [label="提示：文件已存在", fillcolor="#FEE2E2"];
+    c5 [label="检查最大长度是否大于 0", shape=diamond, fillcolor="#FEF3C7"];
+    c6 [label="提示：文件最大长度必须大于 0", fillcolor="#FEE2E2"];
+    c7 [label="检查权限是否为 r / w / rw", shape=diamond, fillcolor="#FEF3C7"];
+    c8 [label="提示：权限非法", fillcolor="#FEE2E2"];
+    c9 [label="从空闲区链表分配磁盘空间", shape=diamond, fillcolor="#FEF3C7"];
+    c10 [label="提示：磁盘空间不足", fillcolor="#FEE2E2"];
+    c11 [label="申请 iNode 结点并填写 FCB 信息"];
+    c12 [label="头插法加入当前用户文件链表"];
+    c13 [label="提示：文件创建成功", fillcolor="#DCFCE7"];
+    c14 [label="结束", shape=oval, fillcolor="#E0F2FE"];
+    c0 -> c1;
+    c1 -> c2 [label="否"];
+    c1 -> c3 [label="是"];
+    c3 -> c4 [label="存在"];
+    c3 -> c5 [label="不存在"];
+    c5 -> c6 [label="否"];
+    c5 -> c7 [label="是"];
+    c7 -> c8 [label="否"];
+    c7 -> c9 [label="是"];
+    c9 -> c10 [label="失败"];
+    c9 -> c11 [label="成功"];
+    c11 -> c12 -> c13 -> c14;
+    c2 -> c14;
+    c4 -> c14;
+    c6 -> c14;
+    c8 -> c14;
+    c10 -> c14;
+
+}
